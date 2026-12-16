@@ -1,0 +1,70 @@
+{
+  "best_model": "Polynomial Regression (degree 2)",
+  "selection_metric": "rmse_kw",
+  "best_model_metrics": {
+    "mae_kw": 0.010345622989085963,
+    "mse_kw2": 0.00046006998978880475,
+    "rmse_kw": 0.02144924217283223,
+    "r2": 0.9995519671938119
+  },
+  "model_intercepts": {
+    "Linear Regression": 0.781886875,
+    "Polynomial Regression (degree 2)": 0.7818868750000003
+  },
+  "model_comparison": [
+    {
+      "rank": 1,
+      "model": "Polynomial Regression (degree 2)",
+      "mae_kw": 0.010345622989085963,
+      "mse_kw2": 0.00046006998978880475,
+      "rmse_kw": 0.02144924217283223,
+      "r2": 0.9995519671938119
+    },
+    {
+      "rank": 2,
+      "model": "Decision Tree",
+      "mae_kw": 0.01701535615079365,
+      "mse_kw2": 0.0012040948302110886,
+      "rmse_kw": 0.03470006959951361,
+      "r2": 0.9988274088776282
+    },
+    {
+      "rank": 3,
+      "model": "Linear Regression",
+      "mae_kw": 0.04451097739633383,
+      "mse_kw2": 0.004045831063084344,
+      "rmse_kw": 0.06360684761159245,
+      "r2": 0.9960600232903939
+    }
+  ],
+  "feature_names": [
+    "solar_irradiation",
+    "ambient_temperature",
+    "module_temperature",
+    "humidity",
+    "hour_of_day"
+  ],
+  "target_name": "power_output_kw",
+  "rated_capacity_kw": 5.0,
+  "train_rows": 1600,
+  "test_rows": 400,
+  "trained_at": "2026-12-01T11:42:38.135498+00:00",
+  "sklearn_version": "1.9.1",
+  "random_state": 42,
+  "data_quality": {
+    "original_rows": 2000,
+    "rows_with_missing_values_dropped": 0,
+    "duplicate_rows_removed": 0,
+    "final_rows": 2000,
+    "columns": 6,
+    "missing_values_after_cleaning": 0,
+    "dtypes": {
+      "solar_irradiation": "float64",
+      "ambient_temperature": "float64",
+      "module_temperature": "float64",
+      "humidity": "float64",
+      "hour_of_day": "int64",
+      "power_output_kw": "float64"
+    }
+  }
+}

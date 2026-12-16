@@ -1,0 +1,31 @@
+model,rank,feature,value,kind
+Linear Regression,1,solar_irradiation,1.1391430762245496,standardized_coefficient
+Linear Regression,2,module_temperature,-0.16708449675113646,standardized_coefficient
+Linear Regression,3,ambient_temperature,0.08664161490268957,standardized_coefficient
+Linear Regression,4,humidity,0.007437723925050713,standardized_coefficient
+Linear Regression,5,hour_of_day,0.002226957030109757,standardized_coefficient
+Polynomial Regression (degree 2),1,solar_irradiation,0.960896888639051,standardized_coefficient
+Polynomial Regression (degree 2),2,module_temperature,0.5248698574760264,standardized_coefficient
+Polynomial Regression (degree 2),3,module_temperature humidity,-0.31108233763392135,standardized_coefficient
+Polynomial Regression (degree 2),4,ambient_temperature,-0.30059399293557726,standardized_coefficient
+Polynomial Regression (degree 2),5,module_temperature^2,-0.2943289595911848,standardized_coefficient
+Polynomial Regression (degree 2),6,ambient_temperature humidity,0.19396156561192285,standardized_coefficient
+Polynomial Regression (degree 2),7,solar_irradiation humidity,0.1728969941121482,standardized_coefficient
+Polynomial Regression (degree 2),8,ambient_temperature module_temperature,0.13037255051436242,standardized_coefficient
+Polynomial Regression (degree 2),9,solar_irradiation^2,-0.046223151052198035,standardized_coefficient
+Polynomial Regression (degree 2),10,solar_irradiation ambient_temperature,-0.03128993601232182,standardized_coefficient
+Polynomial Regression (degree 2),11,solar_irradiation module_temperature,0.023207596660826602,standardized_coefficient
+Polynomial Regression (degree 2),12,humidity,0.018877379424481974,standardized_coefficient
+Polynomial Regression (degree 2),13,humidity^2,-0.01590590642780844,standardized_coefficient
+Polynomial Regression (degree 2),14,ambient_temperature^2,0.015840090092535286,standardized_coefficient
+Polynomial Regression (degree 2),15,hour_of_day,-0.006575215999507072,standardized_coefficient
+Polynomial Regression (degree 2),16,module_temperature hour_of_day,0.005661416342537317,standardized_coefficient
+Polynomial Regression (degree 2),17,solar_irradiation hour_of_day,-0.004557373994147718,standardized_coefficient
+Polynomial Regression (degree 2),18,humidity hour_of_day,0.004239474500140379,standardized_coefficient
+Polynomial Regression (degree 2),19,ambient_temperature hour_of_day,-0.002706287992987034,standardized_coefficient
+Polynomial Regression (degree 2),20,hour_of_day^2,0.0017393158243191875,standardized_coefficient
+Decision Tree,1,solar_irradiation,0.9994112473422292,feature_importance
+Decision Tree,2,module_temperature,0.000244186636959982,feature_importance
+Decision Tree,3,ambient_temperature,0.00024164173460097742,feature_importance
+Decision Tree,4,humidity,8.57151616889696e-05,feature_importance
+Decision Tree,5,hour_of_day,1.720912452106421e-05,feature_importance

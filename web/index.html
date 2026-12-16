@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SolarYield AI predicts photovoltaic power output from live environmental conditions.">
+  <title>SolarYield AI · Photovoltaic Power Predictor</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23fbbf24'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23151006'/%3E%3Cg stroke='%23151006' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M16 4v3M16 25v3M4 16h3M25 16h3'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-glow page-glow--one" aria-hidden="true"></div>
+  <div class="page-glow page-glow--two" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none">
+            <circle cx="24" cy="24" r="8" fill="currentColor"/>
+            <g stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+              <path d="M24 4.5v6.5M24 37v6.5M4.5 24H11M37 24h6.5M10.2 10.2l4.6 4.6M33.2 33.2l4.6 4.6M37.8 10.2l-4.6 4.6M14.8 33.2l-4.6 4.6"/>
+            </g>
+          </svg>
+        </span>
+        <span class="brand__copy">
+          <span class="eyebrow">Photovoltaic intelligence</span>
+          <span class="brand__name">SolarYield <em>AI</em></span>
+        </span>
+      </a>
+
+      <div class="status-wrap">
+        <span class="api-status is-loading" id="apiStatus" role="status">
+          <span class="api-status__dot" aria-hidden="true"></span>
+          <span id="apiStatusText">Connecting to model…</span>
+        </span>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <section class="card input-card" aria-labelledby="inputsTitle">
+        <div class="card-heading">
+          <div>
+            <p class="kicker">01 · Conditions</p>
+            <h2 id="inputsTitle">Environmental inputs</h2>
+            <p class="card-subtitle">Tune the sensor readings to simulate a moment in the sun.</p>
+          </div>
+          <button class="icon-button" id="resetButton" type="button" title="Reset to default conditions" aria-label="Reset to default conditions">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7"/>
+              <path d="M3 4v5h5"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="presets" role="group" aria-label="Scenario presets">
+          <button class="preset" type="button" data-preset="peak">
+            <span class="preset__spark" aria-hidden="true"></span>
+            <span>Peak Clear Noon</span>
+          </button>
+          <button class="preset" type="button" data-preset="cloudy">
+            <span class="preset__spark" aria-hidden="true"></span>
+            <span>Cloudy Morning</span>
+          </button>
+          <button class="preset" type="button" data-preset="heatwave">
+            <span class="preset__spark" aria-hidden="true"></span>
+            <span>Extreme Heatwave</span>
+          </button>
+          <button class="preset" type="button" data-preset="night">
+            <span class="preset__spark" aria-hidden="true"></span>
+            <span>Nighttime</span>
+          </button>
+        </div>
+
+        <form id="predictForm" novalidate>
+          <div class="control">
+            <div class="control__head">
+              <label class="control__label" for="solar_irradiation">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="4.2"/>
+                  <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/>
+                </svg>
+                Solar irradiation
+              </label>
+              <output class="control__value" for="solar_irradiation"><span data-readout="solar_irradiation">850</span><small>W/m²</small></output>
+            </div>
+            <input type="range" id="solar_irradiation" name="solar_irradiation" min="0" max="1200" step="10" value="850" aria-describedby="irradiationScale">
+            <div class="control__scale" id="irradiationScale"><span>0</span><span>1,200 W/m²</span></div>
+          </div>
+
+          <div class="control">
+            <div class="control__head">
+              <label class="control__label" for="ambient_temperature">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+                  <path d="M10 13.4V5.5a2 2 0 1 1 4 0v7.9a4.2 4.2 0 1 1-4 0Z"/>
+                  <path d="M12 9v5"/>
+                </svg>
+                Ambient temperature
+              </label>
+              <output class="control__value" for="ambient_temperature"><span data-readout="ambient_temperature">27.5</span><small>°C</small></output>
+            </div>
+            <input type="range" id="ambient_temperature" name="ambient_temperature" min="-10" max="50" step="0.5" value="27.5" aria-describedby="ambientScale">
+            <div class="control__scale" id="ambientScale"><span>−10 °C</span><span>50 °C</span></div>
+          </div>
+
+          <div class="control">
+            <div class="control__head">
+              <label class="control__label" for="module_temperature">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="4" y="4" width="16" height="16" rx="2"/>
+                  <path d="M4 9.3h16M4 14.7h16M9.3 4v16M14.7 4v16"/>
+                </svg>
+                Module temperature
+              </label>
+              <output class="control__value" for="module_temperature"><span data-readout="module_temperature">48</span><small>°C</small></output>
+            </div>
+            <input type="range" id="module_temperature" name="module_temperature" min="-10" max="80" step="0.5" value="48" aria-describedby="moduleScale">
+            <div class="control__scale" id="moduleScale"><span>−10 °C</span><span>80 °C</span></div>
+          </div>
+
+          <div class="control">
+            <div class="control__head">
+              <label class="control__label" for="humidity">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3.5s6 6.1 6 10.4a6 6 0 0 1-12 0C6 9.6 12 3.5 12 3.5Z"/>
+                  <path d="M9.2 14.2a3 3 0 0 0 3 2.8"/>
+                </svg>
+                Relative humidity
+              </label>
+              <output class="control__value" for="humidity"><span data-readout="humidity">40</span><small>%</small></output>
+            </div>
+            <input type="range" id="humidity" name="humidity" min="0" max="100" step="1" value="40" aria-describedby="humidityScale">
+            <div class="control__scale" id="humidityScale"><span>0%</span><span>100%</span></div>
+          </div>
+
+          <div class="control">
+            <div class="control__head">
+              <label class="control__label" for="hour_of_day">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="8.5"/>
+                  <path d="M12 7.2V12l3.2 2"/>
+                </svg>
+                Hour of day
+              </label>
+              <output class="control__value" for="hour_of_day"><span data-readout="hour_of_day">12:00</span></output>
+            </div>
+            <input type="range" id="hour_of_day" name="hour_of_day" min="0" max="23" step="1" value="12" aria-describedby="hourScale">
+            <div class="control__scale" id="hourScale"><span>00:00</span><span>23:00</span></div>
+          </div>
+
+          <div class="actions">
+            <button class="button button--primary" id="predictButton" type="submit">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M13 2.5 4.8 13h6.3l-.1 8.5 8.2-10.5h-6.3l.1-8.5Z"/>
+              </svg>
+              <span>Predict output</span>
+            </button>
+            <button class="button button--ghost" id="defaultButton" type="button">Reset defaults</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card result-card" id="resultCard" aria-labelledby="resultTitle">
+        <div class="card-heading">
+          <div>
+            <p class="kicker">02 · Forecast</p>
+            <h2 id="resultTitle">Live prediction</h2>
+          </div>
+          <span class="model-chip" id="modelChip">AI model</span>
+        </div>
+
+        <div class="alert" id="errorBanner" role="alert" hidden>
+          <span class="alert__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3.5 2.8 20h18.4L12 3.5Z"/>
+              <path d="M12 9v4.5M12 16.8v.2"/>
+            </svg>
+          </span>
+          <div class="alert__copy">
+            <h3 id="errorTitle">Prediction unavailable</h3>
+            <p id="errorMessage">Start the SolarYield API, then try again.</p>
+          </div>
+          <button class="alert__retry" id="retryButton" type="button">Retry</button>
+        </div>
+
+        <div class="result-content" id="resultContent" aria-busy="false">
+          <div class="gauge-wrap">
+            <svg class="gauge" viewBox="0 0 200 200" role="img" aria-label="Power output gauge">
+              <defs>
+                <linearGradient id="gaugeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#fbbf24"/>
+                  <stop offset="55%" stop-color="#f59e0b"/>
+                  <stop offset="100%" stop-color="#fb923c"/>
+                </linearGradient>
+              </defs>
+              <g transform="rotate(-90 100 100)">
+                <circle class="gauge__track" cx="100" cy="100" r="86"/>
+                <circle class="gauge__progress" id="gaugeProgress" cx="100" cy="100" r="86"/>
+              </g>
+            </svg>
+            <div class="gauge-center">
+              <span class="gauge-value" id="powerValue">—</span>
+              <span class="gauge-unit">kW</span>
+              <span class="gauge-caption">current output</span>
+            </div>
+          </div>
+
+          <div class="result-meta">
+            <span class="badge badge--neutral" id="efficiencyBadge">Awaiting data</span>
+            <p id="resultContext">Adjust the conditions and get an instant photovoltaic estimate.</p>
+          </div>
+
+          <div class="stats">
+            <div class="stat">
+              <span class="stat__label">Homes powered</span>
+              <strong class="stat__value" id="homesValue">—</strong>
+              <span class="stat__unit">equivalent households</span>
+            </div>
+            <div class="stat">
+              <span class="stat__label">Performance ratio</span>
+              <strong class="stat__value" id="ratioValue">—</strong>
+              <span class="stat__unit">of clear-sky potential</span>
+            </div>
+            <div class="stat">
+              <span class="stat__label">Array capacity</span>
+              <strong class="stat__value" id="capacityValue">5.0</strong>
+              <span class="stat__unit">kWp installed</span>
+            </div>
+          </div>
+
+          <div class="result-footer">
+            <span class="result-footer__dot" aria-hidden="true"></span>
+            <span id="lastUpdated">Waiting for the first prediction</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Model <strong id="footerModel">loading…</strong></span>
+      <span class="footer__divider" aria-hidden="true"></span>
+      <span>API <code id="footerApi">http://127.0.0.1:5000</code></span>
+      <span class="footer__divider" aria-hidden="true"></span>
+      <span>Reference system 5 kWp · 1.2 kW/home</span>
+    </footer>
+  </div>
+
+  <p class="sr-only" id="liveAnnouncement" aria-live="polite"></p>
+  <noscript>
+    <div class="noscript">JavaScript is required to use the SolarYield AI dashboard.</div>
+  </noscript>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
